@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-glass="regular">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Career Manager</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;color-scheme:light;--accent:#27845d;--accent-soft:rgba(39,132,93,.11);--ok:#25825b;--warn:#a96807;--danger:#c1404e;--blue:#246fc1;--bg:#f3f4f7;--content:#fff;--text:#1d1d1f;--secondary:#6e6e73;--tertiary:#86868b;--separator:rgba(60,60,67,.16);--sidebar:rgba(242,242,247,.86);--glass:rgba(250,250,252,.74);--shadow:0 1px 3px rgba(0,0,0,.045),0 7px 20px rgba(0,0,0,.04);--subtle:#f7f7f9;--field:#f1f2f5}
+html[data-theme=dark]{color-scheme:dark;--accent:#69d5a0;--accent-soft:rgba(105,213,160,.13);--ok:#55cf91;--warn:#f2bd57;--danger:#ff7b83;--blue:#78b5ff;--bg:#151518;--content:#222226;--text:#f5f5f7;--secondary:#aaaab0;--tertiary:#85858b;--separator:rgba(235,235,245,.16);--sidebar:rgba(36,36,40,.84);--glass:rgba(38,38,43,.76);--shadow:0 1px 3px rgba(0,0,0,.16),0 8px 22px rgba(0,0,0,.14);--subtle:#2b2b30;--field:#303035}
+html[data-glass=soft]{--glass:var(--content)}html[data-glass=soft] .toolbar,html[data-glass=soft] .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--content)}html[data-contrast=more]{--separator:rgba(60,60,67,.42);--secondary:#4c4c51}html[data-theme=dark][data-contrast=more]{--separator:rgba(235,235,245,.42);--secondary:#d5d5da}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}.window{min-height:100vh;max-width:1680px;margin:auto;display:flex;flex-direction:column}.titlebar{height:32px;display:flex;align-items:center;padding:0 15px;background:var(--sidebar);border-bottom:1px solid var(--separator);-webkit-app-region:drag}.traffic{display:flex;gap:8px}.traffic i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px #0002}.traffic i:nth-child(2){background:#febc2e}.traffic i:nth-child(3){background:#28c840}.windowname{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;color:var(--secondary)}.toolbar{height:54px;display:flex;align-items:center;gap:11px;padding:0 16px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid var(--separator);position:sticky;top:0;z-index:5}.ib{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--secondary);font-size:15px;cursor:pointer}.ib:hover{background:var(--accent-soft);color:var(--accent)}.toolbar-title{font-size:13px;font-weight:650}.context{font-size:11px;color:var(--secondary)}.flex{flex:1}.search{height:29px;width:160px;background:var(--field);border:1px solid var(--separator);border-radius:7px;display:flex;align-items:center;gap:7px;padding:0 8px;color:var(--tertiary);font-size:10px}.search input{width:100%;border:0;background:transparent;outline:none;color:var(--text);font:inherit}.save{font-size:10px;color:var(--secondary);display:flex;align-items:center;gap:5px;white-space:nowrap}.save:before{content:"";height:7px;width:7px;background:var(--ok);border-radius:50%}.btn{min-height:28px;padding:5px 10px;background:var(--field);border:1px solid var(--separator);border-radius:7px;color:var(--text);font:600 10px inherit;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--subtle);border-color:var(--tertiary)}.btn.primary{background:var(--accent);color:#fff;border-color:transparent}.btn.destructive{color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--content));border-color:color-mix(in srgb,var(--danger) 23%,transparent)}.btn.ghost{background:transparent}.btn.small{min-height:23px;padding:3px 7px;font-size:9px}.layout{display:flex;flex:1;min-height:calc(100vh - 86px)}.sidebar{width:222px;flex:0 0 222px;background:var(--sidebar);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-right:1px solid var(--separator);padding:11px 9px;overflow:auto}.brand{display:flex;gap:9px;align-items:center;padding:9px 9px 12px;margin-bottom:6px}.appmark{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#52bb88,#1c704f);display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 #ffffff70}.appmark svg{width:18px;height:18px}.brand b{font-size:11px}.brand small{display:block;color:var(--secondary);font-size:9px;margin-top:2px}.career{display:flex;gap:8px;align-items:center;margin:0 4px 13px;padding:8px;border:1px solid var(--separator);background:color-mix(in srgb,var(--content) 72%,transparent);border-radius:9px}.career-mark{width:25px;height:25px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:11px}.career strong{font-size:10px;display:block}.career small{font-size:8px;color:var(--secondary);display:block;margin-top:2px}.navgroup{margin:10px 0}.navlabel{font-size:8px;text-transform:uppercase;letter-spacing:.09em;color:var(--tertiary);font-weight:750;padding:0 9px;margin:0 0 4px}.navitem{height:27px;border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 8px;margin:1px 0;color:var(--secondary);font-size:10px;cursor:pointer;user-select:none}.navitem:hover{background:color-mix(in srgb,var(--content) 70%,transparent);color:var(--text)}.navitem.active{background:var(--accent-soft);color:var(--accent);font-weight:650}.navitem .glyph{width:14px;text-align:center;font-size:12px}.nav-grip{margin-left:auto;padding:0 3px;color:var(--tertiary);font-size:11px;line-height:1;opacity:.58;cursor:grab}.navitem:hover .nav-grip{opacity:1;color:var(--secondary)}.navitem.nav-dragging{opacity:.45}.navitem.nav-drop-before{box-shadow:inset 0 2px var(--accent)}.navitem.nav-drop-after{box-shadow:inset 0 -2px var(--accent)}.navgroup.nav-drop-target{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:8px}.main{flex:1;min-width:0;padding:21px 25px 36px;max-width:1450px;margin:0 auto;width:100%}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}.kicker{color:var(--accent);font-size:9px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.heading h1{font-size:23px;letter-spacing:-.035em;margin:0 0 4px;font-weight:720}.heading p{font-size:11px;color:var(--secondary);margin:0}.actions{display:flex;gap:6px;align-items:center}.card{background:var(--content);border:1px solid var(--separator);border-radius:10px;box-shadow:var(--shadow)}.pad{padding:13px 14px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:10px}.metric{padding:12px;min-height:77px}.metric .label{font-size:8px;color:var(--secondary);font-weight:700;letter-spacing:.07em;text-transform:uppercase}.metric .value{font-size:22px;font-weight:720;letter-spacing:-.04em;margin:7px 0 1px;font-variant-numeric:tabular-nums}.metric .note{font-size:9px;color:var(--secondary)}.good{color:var(--ok)!important}.warn{color:var(--warn)!important}.bad{color:var(--danger)!important}.blue{color:var(--blue)!important}.grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stack{display:flex;flex-direction:column;gap:10px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.panelhead h2{font-size:11px;margin:0;font-weight:680}.link{font-size:9px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none}.row{display:flex;align-items:center;gap:9px}.state-row{display:grid;grid-template-columns:23px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--separator)}.state-row:first-of-type{border-top:0}.state-icon{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn);font-size:10px}.state-icon.red{color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)}.state-icon.green{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.state-row strong{font-size:9px}.state-row small{display:block;color:var(--secondary);font-size:8px;margin-top:2px}.pill{display:inline-block;border-radius:20px;padding:3px 7px;font-size:8px;font-weight:700;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);white-space:nowrap}.pill.green{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.pill.red{color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)}.pill.blue{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}.tablewrap{overflow:auto;border-radius:6px}table{border-collapse:collapse;width:100%;text-align:left;min-width:580px}th{position:sticky;top:0;font-size:8px;color:var(--secondary);text-transform:uppercase;letter-spacing:.07em;font-weight:700;padding:7px;border-bottom:1px solid var(--separator);background:var(--content);white-space:nowrap}td{font-size:9px;padding:7px;border-bottom:1px solid var(--separator);vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--subtle)}.player{font-weight:650}.secondary{color:var(--secondary)}.right{text-align:right;font-variant-numeric:tabular-nums}.dots{display:flex;gap:3px}.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}.dot.draw{background:var(--warn)}.dot.loss{background:var(--danger)}.section{margin-bottom:10px}.subhead{font-size:10px;font-weight:700;margin:0 0 7px}.hint{color:var(--secondary);font-size:9px;line-height:1.45}.toolbarselect,select,input[type=text],input[type=number],input[type=date]{background:var(--field);color:var(--text);border:1px solid var(--separator);border-radius:6px;padding:6px 8px;font:10px inherit;min-height:27px}.input{width:100%}.filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.filters input{min-width:145px}.table td input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}.empty{padding:25px 14px;text-align:center;color:var(--secondary);font-size:10px}.attention{font-size:9px;padding:9px 10px;background:var(--accent-soft);border-radius:7px;color:var(--secondary);line-height:1.45}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calhead{text-align:center;color:var(--secondary);font-size:8px;font-weight:700;padding:5px}.calday{min-height:73px;border:1px solid var(--separator);border-radius:7px;padding:6px;background:var(--content);cursor:pointer}.calday:hover{border-color:var(--accent)}.calday.muted{opacity:.42}.calday.today{outline:2px solid var(--accent);outline-offset:-2px}.calnum{font-size:9px;font-weight:650}.event{font-size:7px;border-radius:4px;margin-top:5px;padding:3px;background:var(--accent-soft);color:var(--accent);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.event.next{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}.event.done{background:color-mix(in srgb,var(--ok) 11%,transparent);color:var(--ok)}.bar{height:6px;background:var(--field);border-radius:5px;overflow:hidden}.bar i{height:100%;display:block;background:var(--accent);border-radius:5px}.statline{display:grid;grid-template-columns:120px 1fr 32px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--separator);font-size:9px}.pitch{position:relative;max-width:460px;width:100%;aspect-ratio:7/9;margin:0 auto;background:repeating-linear-gradient(0deg,#197549 0 40px,#218754 40px 80px);border:2px solid #edf8ed;border-radius:8px;overflow:hidden}.pitch:before{content:"";position:absolute;inset:5%;border:2px solid #ffffffaa;border-radius:4px}.pitch:after{content:"";position:absolute;left:5%;right:5%;top:50%;border-top:2px solid #ffffffaa}.pitchcircle{position:absolute;left:50%;top:50%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #ffffffaa;border-radius:50%}.pitchplayer{position:absolute;z-index:2;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:8px;font-weight:700;text-shadow:0 1px 3px #000}.pitchplayer i{display:grid;place-items:center;width:25px;height:25px;margin:auto;border-radius:50%;background:#fff;color:#18422f;font-style:normal;font-size:9px;text-shadow:none;box-shadow:0 2px 5px #0006}.pitchplayer span{display:block;margin-top:2px;white-space:nowrap}.switch{width:28px;height:17px;border-radius:12px;background:#aaa;position:relative;cursor:pointer;flex:none}.switch:after{content:"";position:absolute;left:2px;top:2px;background:white;width:13px;height:13px;border-radius:50%;transition:.16s}.switch.on{background:var(--accent)}.switch.on:after{left:13px}.settingrow{min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--separator)}.settingrow:first-of-type{border-top:0}.settingname{font-size:9px;font-weight:650}.settinghelp{font-size:8px;color:var(--secondary);margin-top:2px}.seg{display:flex;padding:2px;border:1px solid var(--separator);background:var(--field);border-radius:7px;gap:1px}.seg button{border:0;background:none;border-radius:5px;color:var(--secondary);padding:5px 8px;font:600 8px inherit;cursor:pointer}.seg button.sel{background:var(--content);color:var(--text);box-shadow:0 1px 3px #0002}.swatches{display:flex;gap:6px}.swatch{width:15px;height:15px;border-radius:50%;border:2px solid var(--content);outline:1px solid var(--separator);cursor:pointer}.swatch.on{outline:2px solid var(--accent)}.mini-preview{padding:10px;border-radius:8px;background:linear-gradient(135deg,#b5d6f1,#e9d0bd 50%,#8db79c)}.glasspreview{height:30px;padding:6px 8px;border-radius:7px;background:#ffffff8c;backdrop-filter:blur(12px);font-size:9px;color:#273}.whitepreview{padding:10px;margin-top:7px;border-radius:7px;background:#fff;color:#222;font-size:9px}.modalshade{position:fixed;inset:0;background:#0007;z-index:20;display:none;place-items:center;padding:18px}.modalshade.open{display:grid}.modal{width:min(440px,100%);border-radius:14px;background:var(--content);border:1px solid var(--separator);box-shadow:0 20px 70px #0005;padding:18px}.modal h2{font-size:15px;margin:0 0 6px}.modal p{font-size:10px;line-height:1.5;color:var(--secondary);margin:0 0 13px}.modal .field{display:flex;flex-direction:column;gap:4px;margin:9px 0}.modal label{font-size:9px;color:var(--secondary)}.modal input,.modal select{width:100%}.modalfooter{display:flex;justify-content:flex-end;gap:7px;margin-top:16px}.toast{position:fixed;bottom:20px;right:22px;background:var(--content);border:1px solid var(--separator);box-shadow:var(--shadow);padding:10px 13px;border-radius:9px;font-size:10px;opacity:0;transform:translateY(7px);transition:.18s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.footnote{font-size:8px;color:var(--tertiary);margin-top:8px}.ruleline{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--separator);font-size:9px}.wide{width:100%}
+@media(max-width:950px){.sidebar{width:62px;flex-basis:62px;padding:8px 6px}.brand{justify-content:center;padding:7px 0}.brandtext,.careerinfo,.navlabel,.navtext{display:none}.career{justify-content:center;padding:5px 0;margin:0 0 9px}.navitem{justify-content:center;padding:0}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:1fr}.main{padding:17px}.search{width:125px}}
+@media(max-width:600px){.sidebar{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{align-items:flex-start;flex-direction:column}.toolbar{padding:0 9px;gap:6px}.context,.search{display:none}.main{padding:13px 10px}.heading h1{font-size:21px}}
+@media(prefers-reduced-transparency:reduce){.toolbar,.sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--content)}}
+
+/* Apple-platform refinement: clearer system hierarchy, touch-safe controls, and restrained materials. */
+:root{--accent:#007aff;--accent-soft:rgba(0,122,255,.10);--sidebar:rgba(246,246,248,.87);--glass:rgba(250,250,252,.78);--bg:#f5f5f7;--content:#fff;--shadow:0 1px 2px rgba(0,0,0,.035),0 5px 14px rgba(0,0,0,.035)}
+html[data-theme=dark]{--accent:#0a84ff;--accent-soft:rgba(10,132,255,.17);--sidebar:rgba(38,38,42,.88);--glass:rgba(34,34,39,.80);--bg:#171719;--content:#242427;--shadow:0 1px 2px rgba(0,0,0,.14),0 6px 16px rgba(0,0,0,.12)}
+body{font-size:14px;letter-spacing:-.005em}.toolbar{height:58px;padding:0 20px;backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7)}
+.sidebar{width:244px;flex-basis:244px;padding:14px 10px;position:sticky;top:58px;align-self:flex-start;height:calc(100vh - 58px);background:var(--sidebar);backdrop-filter:blur(28px) saturate(1.55);-webkit-backdrop-filter:blur(28px) saturate(1.55)}
+.brand{padding:10px 10px 14px}.brand b{font-size:12px}.brand small{font-size:10px}.career{padding:9px;margin-bottom:15px}.career strong{font-size:11px}.career small{font-size:9px}.navgroup{margin:13px 0}.navlabel{font-size:9px;padding:0 10px;margin-bottom:5px}.navitem{height:31px;border-radius:7px;padding:0 10px;font-size:12px;gap:10px}.navitem .glyph{width:17px;height:18px;display:grid;place-items:center}.glyph svg{width:16px;height:16px;display:block;stroke-width:1.65}
+.main{padding:27px 32px 44px;max-width:1510px}.heading{margin-bottom:20px}.heading h1{font-size:28px;letter-spacing:-.04em}.heading p{font-size:13px}.kicker{font-size:10px}.card{border-radius:12px;box-shadow:var(--shadow)}.pad{padding:16px 17px}.metrics{gap:11px;margin-bottom:12px}.metric{padding:14px 15px;min-height:91px}.metric .label{font-size:9px}.metric .value{font-size:25px}.metric .note{font-size:10px}.grid2,.grid3{gap:12px}.panelhead h2{font-size:12px}.table th{font-size:9px;padding:9px}.table td{font-size:11px;padding:9px}.state-row{padding:10px 0}.state-row strong{font-size:10px}.state-row small{font-size:9px}.btn{font-size:11px;min-height:32px;padding:6px 12px;border-radius:8px}.btn.small{font-size:10px;min-height:27px;padding:4px 9px}.toolbar-title{font-size:14px}.context{font-size:12px}.save{font-size:11px}.search{height:32px}.search input{font-size:11px}.settingrow{min-height:43px}.settingname{font-size:10px}.settinghelp{font-size:9px}.switch{width:32px;height:19px}.switch:after{width:15px;height:15px}.switch.on:after{left:15px}
+@media(max-width:950px){.sidebar{width:68px;flex-basis:68px}.main{padding:20px}.navitem{height:36px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.sidebar{display:none}.main{padding:15px 12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{height:54px;padding:0 10px}}
+
+
+/* Final polish: native-scale readability, subtle material depth, and visible keyboard focus. */
+body{background:radial-gradient(ellipse 70% 45% at 82% 0%,rgba(0,122,255,.045),transparent 68%),var(--bg)}
+html[data-theme=dark] body{background:radial-gradient(ellipse 72% 48% at 82% 0%,rgba(10,132,255,.075),transparent 70%),var(--bg)}
+.toolbar{background:color-mix(in srgb,var(--glass) 90%,white 10%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-theme=dark] .toolbar{background:color-mix(in srgb,var(--glass) 94%,white 6%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.sidebar{background:color-mix(in srgb,var(--sidebar) 95%,white 5%)}
+html[data-theme=dark] .sidebar{background:color-mix(in srgb,var(--sidebar) 94%,white 6%)}
+.navitem{font-size:12px}.table th{font-size:10px}.table td{font-size:12px;padding:10px 9px}.state-row strong{font-size:11px}.state-row small{font-size:10px}.metric .note{font-size:11px}.panelhead h2{font-size:13px}.hint{font-size:10px}.footnote{font-size:9px}.pill{font-size:9px}.btn{font-family:inherit;font-size:12px;font-weight:600}.btn.small{font-size:11px}.seg button{font-family:inherit;font-size:11px;font-weight:600}.toolbarselect,select,input[type=text],input[type=number],input[type=date]{font-family:inherit;font-size:12px}.navitem:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}.hidden{display:none!important}
+
+
+/* Native-feeling controls: defined edges, gentle elevation, and clear press feedback. */
+.btn{position:relative;border:1px solid color-mix(in srgb,var(--separator) 78%,var(--tertiary));background:linear-gradient(180deg,color-mix(in srgb,var(--content) 94%,white),color-mix(in srgb,var(--field) 76%,var(--content)));box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 1px 2px rgba(0,0,0,.10);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,background .12s ease}
+html[data-theme=dark] .btn{background:linear-gradient(180deg,color-mix(in srgb,var(--content) 88%,white 12%),color-mix(in srgb,var(--field) 83%,var(--content)));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 3px rgba(0,0,0,.33);border-color:color-mix(in srgb,var(--separator) 72%,var(--tertiary))}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 3px 7px rgba(0,0,0,.14);border-color:color-mix(in srgb,var(--accent) 35%,var(--separator))}
+.btn:active{transform:translateY(0);box-shadow:inset 0 1px 3px rgba(0,0,0,.18),0 0 0 transparent}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 84%,white 16%),var(--accent));border-color:color-mix(in srgb,var(--accent) 75%,black);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 5px color-mix(in srgb,var(--accent) 25%,transparent);color:#fff}
+.btn.primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 9px color-mix(in srgb,var(--accent) 32%,transparent)}
+html[data-theme=dark] .btn.primary{color:#fff}
+.btn.destructive{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.10)}
+.ib{border:1px solid color-mix(in srgb,var(--separator) 78%,transparent);background:color-mix(in srgb,var(--content) 74%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 2px rgba(0,0,0,.07);transition:all .12s ease}
+.ib:hover{border-color:color-mix(in srgb,var(--accent) 36%,var(--separator));box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.navitem{border:1px solid transparent;transition:background .12s ease,color .12s ease,border-color .12s ease;padding-left:9px}.navitem:hover{border-color:color-mix(in srgb,var(--separator) 70%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.045)}.navitem.active{border-color:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}.navitem.active .glyph svg{stroke-width:1.9}
+.toolbar{border-bottom-color:color-mix(in srgb,var(--separator) 76%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 4px rgba(0,0,0,.035)}
+input[type=text],input[type=number],input[type=date],select{box-shadow:inset 0 1px 2px rgba(0,0,0,.055),0 1px 0 rgba(255,255,255,.6);border-color:color-mix(in srgb,var(--separator) 82%,var(--tertiary))}
+#sidebar-scrim{display:none}
+@media(max-width:950px){
+ .sidebar{display:block;position:fixed;top:86px;left:0;bottom:0;width:270px;max-width:84vw;height:auto;max-height:calc(100dvh - 86px);overflow:auto;z-index:18;transform:translateX(-105%);transition:transform .22s cubic-bezier(.2,.75,.25,1);box-shadow:8px 0 26px rgba(0,0,0,.20);border-right:1px solid var(--separator);padding:14px 10px}
+ .sidebar.mobile-open{transform:translateX(0)}.sidebar .brand{justify-content:flex-start;padding:10px}.sidebar .brandtext,.sidebar .careerinfo,.sidebar .navlabel,.sidebar .navtext{display:block}.sidebar .career{justify-content:flex-start;padding:9px}.sidebar .navitem{height:42px;justify-content:flex-start;padding:0 10px;font-size:13px}.sidebar .navitem .glyph{width:20px;height:20px}.sidebar .glyph svg{width:18px;height:18px}
+ #sidebar-scrim.visible{display:block;position:fixed;inset:86px 0 0;background:rgba(0,0,0,.18);backdrop-filter:blur(1px);z-index:17}
+ .layout{display:block}.main{width:100%;max-width:none}
+}
+@media(max-width:600px){.sidebar{top:86px;max-height:calc(100dvh - 86px)}#sidebar-scrim.visible{inset:86px 0 0}.main{padding:16px 12px}.toolbar{height:54px}.search{display:none}}
+
+
+.lineup-tools{display:flex;align-items:center;gap:12px;padding:11px 14px;margin-bottom:12px}.lineup-tools label{font-size:12px}.lineup-tools select{min-width:112px}.lineup-layout{display:grid;grid-template-columns:minmax(410px,1.05fr) minmax(320px,.85fr);gap:12px;align-items:start}.pitch-card{padding:15px}.pitch{max-width:500px;width:100%;aspect-ratio:7/9;margin:0 auto;background:repeating-linear-gradient(0deg,#147646 0 43px,#218653 43px 86px);border:2px solid #f2fff5;border-radius:9px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px #ffffff55}.pitch:before{content:"";position:absolute;inset:3.8%;border:1.5px solid #ffffffbd;border-radius:2px}.pitch:after{content:"";position:absolute;left:3.8%;right:3.8%;top:50%;border-top:1.5px solid #ffffffbd}.pitchcircle{position:absolute;z-index:1;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px solid #ffffffbd;border-radius:50%}.pitch-lines .box{position:absolute;z-index:1;left:27%;width:46%;height:12%;border:1.5px solid #ffffffbd}.pitch-lines .box.top{top:3.8%;border-top:0}.pitch-lines .box.bottom{bottom:3.8%;border-bottom:0}.pitch-lines .spot{position:absolute;z-index:1;left:50%;width:2%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff}.pitch-lines .spot.top{top:11%}.pitch-lines .spot.bottom{bottom:11%}.pitchplayer{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;width:66px;border:0;background:transparent;color:#fff;cursor:grab;text-shadow:0 1px 3px #000;font:inherit;touch-action:none}.pitchplayer:active{cursor:grabbing}.pitchplayer i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff;color:#17452f;font-size:10px;font-weight:750;font-style:normal;text-shadow:none;box-shadow:0 2px 6px #0008;border:2px solid #e2f4e9}.pitchplayer span{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:700}.pitchplayer small{font-size:8px;color:#ecfff2;font-weight:700}.lineup-side{display:flex;flex-direction:column;gap:12px}.lineup-row{min-height:43px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--separator);padding:5px 0}.lineup-row:first-child{border-top:0}.role-tag{display:grid;place-items:center;min-width:39px;height:25px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:9px;font-weight:750}.lineup-name{flex:1;min-width:0}.lineup-name b{font-size:10px}.lineup-name small{display:block;color:var(--secondary);font-size:8px;margin-top:2px}.formation-note{margin-top:8px}.pitch-card .footnote{max-width:500px;margin:8px auto 0}
+@media(max-width:1100px){.lineup-layout{grid-template-columns:1fr}.lineup-side{display:grid;grid-template-columns:1fr 1fr}.lineup-tools .hint{display:none}}
+@media(max-width:650px){.lineup-tools{flex-wrap:wrap}.lineup-tools .flex{display:none}.lineup-tools .pill{margin-left:auto}.lineup-side{display:flex}.pitch-card{padding:10px}.pitchplayer{width:54px}.pitchplayer i{width:24px;height:24px}.pitchplayer span{font-size:8px}}
+
+
+.pitch{transition:box-shadow .15s ease}.pitch-slot{position:absolute;z-index:2;display:grid;place-items:center;width:14px;height:14px;transform:translate(-50%,-50%);border:1.5px dashed rgba(255,255,255,.74);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .12s ease,transform .12s ease,background .12s ease,border-color .12s ease,width .12s ease,height .12s ease}.pitch-slot span{display:none;font:750 7px/1 system-ui,sans-serif;color:#153d2a;text-shadow:none}.pitch-slot.active{width:auto;min-width:26px;height:20px;padding:0 4px;opacity:1;transform:translate(-50%,-50%) scale(1.08);background:#fff;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}.pitch-slot.active span{display:block}.pitch.is-dragging .pitch-slot,.pitch.drop-over .pitch-slot{opacity:.58}.pitch.drop-over{box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 78%,white),0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}.pitchplayer{z-index:3;transition:left .15s ease,top .15s ease,filter .15s ease}.pitchplayer.is-dragging{z-index:8;filter:drop-shadow(0 4px 7px #0008);cursor:grabbing;transition:none}.lineup-row{transition:background .12s ease,outline-color .12s ease}.lineup-drop-tray{display:none;min-height:29px;padding:4px 10px;border:1px dashed color-mix(in srgb,var(--accent) 68%,var(--separator));border-radius:8px;background:var(--accent-soft);color:var(--accent);font:600 10px inherit;cursor:copy}.lineup-drop-tray:hover,.lineup-drop-tray.drop-over{background:color-mix(in srgb,var(--accent) 18%,var(--content));outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent);outline-offset:1px}body.is-player-dragging .lineup-drop-tray{display:inline-flex;align-items:center}.navitem[data-screen=lineup].drop-over{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft)}.lineup-row.drop-over,.ruleline.drop-over{background:var(--accent-soft);outline:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:-2px;border-radius:7px}.bench-player{cursor:grab;display:flex;align-items:center;gap:5px}.lineup-row[draggable=true]{cursor:grab}.dragging{opacity:.55}.drag-instructions{margin-top:7px}
+
+
+.pitch-slot[data-group="GK"]{--role-color:#f0c24a}.pitch-slot[data-group="DEF"]{--role-color:#5aa9ff}.pitch-slot[data-group="DM"]{--role-color:#38d6c4}.pitch-slot[data-group="CM"]{--role-color:#7ee27a}.pitch-slot[data-group="AM"]{--role-color:#c08bff}.pitch-slot[data-group="FWD"]{--role-color:#ff7a6b}
+.pitch-slot{border-color:color-mix(in srgb,var(--role-color,#fff) 85%,white);background:color-mix(in srgb,var(--role-color,#fff) 12%,transparent)}.pitch-slot.active{background:var(--role-color,#fff);border-color:#fff}.pitch-slot.active span{color:#13251b}
+
+/* Career library and new-career launch flow, integrated into the app shell. */
+.career-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.library-career{overflow:hidden}.library-banner{height:75px;display:grid;place-items:center;background:linear-gradient(135deg,#e4f3eb,#f5f8f5);border-bottom:1px solid var(--separator);position:relative}.library-banner:before{content:"";position:absolute;inset:9px 35%;border:1px solid color-mix(in srgb,var(--ok) 42%,transparent);border-radius:50%}.library-crest{z-index:1;width:42px;height:47px;display:grid;place-items:center;clip-path:polygon(10% 0,90% 0,90% 70%,50% 100%,10% 70%);background:linear-gradient(145deg,#17834e,#0c6840);color:white;font-size:17px;font-weight:800}.library-body{padding:12px}.library-title{display:flex;align-items:center;justify-content:space-between;gap:7px}.library-title b{font-size:12px}.library-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0}.library-stats span{font-size:8px;color:var(--secondary)}.library-stats b{display:block;font-size:9px;margin-top:2px}.library-actions{display:flex;gap:5px;flex-wrap:wrap}.library-actions .btn{font-size:9px;padding:4px 7px;min-height:24px}.library-new{min-height:220px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:color-mix(in srgb,var(--accent) 3%,var(--content));border:1px dashed color-mix(in srgb,var(--accent) 40%,var(--separator));color:var(--text)}.library-new strong{color:var(--accent);font-size:13px}.library-new small{font-size:9px;color:var(--secondary);margin-top:5px}.library-plus{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;margin-bottom:10px;background:var(--accent-soft);color:var(--accent);font-size:23px}.library-lower{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.library-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--separator);font-size:9px}.library-row small{color:var(--secondary)}.launch-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px}.launch-picker-head h2{font-size:12px;margin:0}.launch-picker-head p{font-size:9px;color:var(--secondary);margin:3px 0 0}.launch-search{height:30px;width:min(260px,45%);border:1px solid var(--separator);background:var(--field);border-radius:8px;padding:0 9px;color:var(--text);font:10px inherit}.launch-leagues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.launch-league,.launch-club{display:flex;align-items:center;gap:9px;text-align:left;background:var(--content);border:1px solid var(--separator);border-radius:10px;color:var(--text);padding:10px;min-height:62px;cursor:pointer;box-shadow:var(--shadow)}.launch-league.selected,.launch-club.selected{border-color:var(--accent);background:var(--accent-soft)}.launch-league:hover,.launch-club:hover{border-color:var(--accent)}.launch-league-mark,.launch-club-mark{width:34px;height:34px;flex:none;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:10px;font-weight:750}.launch-league-copy,.launch-club-copy{flex:1;min-width:0}.launch-league-copy b,.launch-club-copy b{display:block;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.launch-league-copy small,.launch-club-copy small{display:block;margin-top:3px;font-size:8px;color:var(--secondary)}.launch-club-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.launch-club{min-height:55px}.launch-club-mark{width:30px;height:30px;border-radius:10px}.launch-subhead{font-size:11px;font-weight:700;margin:12px 0 7px}.launch-choice-row{display:flex;gap:6px;flex-wrap:wrap}.launch-choice{border:1px solid var(--separator);border-radius:7px;background:var(--content);padding:7px 9px;color:var(--secondary);font-size:9px;cursor:pointer}.launch-choice.selected{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}.launch-stepnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.launch-step{border:1px solid var(--separator);border-radius:15px;background:var(--content);color:var(--secondary);padding:6px 10px;font-size:9px;cursor:pointer}.launch-step.active{color:var(--accent);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--separator))}.launch-wizard-card{padding:13px}.launch-footer{display:flex;align-items:center;gap:7px;margin-top:10px}.launch-summary{display:flex;align-items:center;gap:7px;margin-top:9px;padding:8px 10px;border-radius:8px;background:var(--accent-soft);font-size:9px}.launch-summary b{font-size:10px}.launch-count{margin-left:auto;color:var(--secondary);font-size:9px}.launch-backups{margin-top:9px}.launch-hidden{display:none!important}
+@media(max-width:950px){.career-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.launch-leagues{grid-template-columns:repeat(2,minmax(0,1fr))}.library-lower{grid-template-columns:1fr}}
+@media(max-width:600px){.career-library-grid,.launch-leagues,.launch-club-grid{grid-template-columns:1fr}.launch-picker-head{align-items:stretch;flex-direction:column}.launch-search{width:100%}.library-new{min-height:130px}.launch-footer{position:sticky;bottom:0;background:var(--content);padding:8px 0}.launch-wizard-card{padding:10px}}
+.field-inline{display:flex;flex-direction:column;gap:4px;min-width:150px}.field-inline label{font-size:10px;color:var(--secondary)}
+.grid2>*,.grid3>*,.metrics>*,.lineup-layout>*{min-width:0}.tablewrap{max-width:100%}.link{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:11px;color:var(--accent);font-weight:600}
+.lineup-layout .pitch{max-width:300px}.lineup-layout .pitch-card{align-self:start}
+</style></head>
+<body><div class="window">
+<div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><span class="windowname">Career Manager</span></div>
+<header class="toolbar"><button class="ib" aria-label="Toggle sidebar" data-action="sidebar">☰</button><strong class="toolbar-title" id="toolbar-title">Your careers</strong><span class="context">No active career</span><span class="flex"></span><label class="search">⌕ <input id="global-search" placeholder="Search screens" aria-label="Search screens"></label><span class="save" id="save-state">Saved</span><button class="btn primary" data-action="save">Save</button></header>
+<div id="sidebar-scrim" data-action="close-sidebar" aria-hidden="true"></div><div class="layout"><aside class="sidebar" id="sidebar" aria-label="Career Manager navigation"><div class="brand"><div class="appmark" aria-label="Career Manager app icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.8h14v16.4H5zM5 12h14M12 12a3 3 0 1 0 0 .01" stroke="currentColor" stroke-width="1.25"/></svg></div><div class="brandtext"><b>Career Manager</b><small>Club workspace</small></div></div><div class="career"><div class="career-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><path d="M5 3.5h14v17H5zM5 12h14M12 12a3 3 0 1 0 0 .01" stroke="currentColor" stroke-width="1.3"/></svg></div><div class="careerinfo"><strong>No active career</strong><small>Start or import a career</small></div></div>
+<nav id="nav">
+<div class="navgroup"><div class="navlabel">Start</div><div class="navitem" data-screen="careers"><span class="glyph">▦</span><span class="navtext">Your careers</span></div><div class="navitem" data-screen="newcareer"><span class="glyph">＋</span><span class="navtext">New career</span></div></div>
+<div class="navgroup"><div class="navlabel">Career</div><div class="navitem active" data-screen="dashboard"><span class="glyph">▦</span><span class="navtext">Dashboard</span></div><div class="navitem" data-screen="squad"><span class="glyph">♙</span><span class="navtext">Squad</span></div><div class="navitem" data-screen="academy"><span class="glyph">◆</span><span class="navtext">Academy</span></div><div class="navitem" data-screen="playerdb"><span class="glyph">⌕</span><span class="navtext">Player database</span></div><div class="navitem" data-screen="registration"><span class="glyph">☑</span><span class="navtext">Registration</span></div><div class="navitem" data-screen="reghub"><span class="glyph">▤</span><span class="navtext">Registration hub</span></div></div>
+<div class="navgroup"><div class="navlabel">Matchday</div><div class="navitem" data-screen="matchentry"><span class="glyph">＋</span><span class="navtext">Match entry</span></div><div class="navitem" data-screen="results"><span class="glyph">◷</span><span class="navtext">Results</span></div><div class="navitem" data-screen="calendar"><span class="glyph">▦</span><span class="navtext">Calendar</span></div><div class="navitem" data-screen="fixtures"><span class="glyph">⇥</span><span class="navtext">Fixtures</span></div><div class="navitem" data-screen="lineup"><span class="glyph">☷</span><span class="navtext">Line-up</span></div></div>
+<div class="navgroup"><div class="navlabel">Analysis</div><div class="navitem" data-screen="form"><span class="glyph">↗</span><span class="navtext">Form and stats</span></div><div class="navitem" data-screen="stats"><span class="glyph">▥</span><span class="navtext">Stats</span></div><div class="navitem" data-screen="dynamics"><span class="glyph">⌁</span><span class="navtext">Squad dynamics</span></div><div class="navitem" data-screen="favxi"><span class="glyph">☆</span><span class="navtext">Favourite XI</span></div><div class="navitem" data-screen="pitch"><span class="glyph">▧</span><span class="navtext">Pitch</span></div></div>
+<div class="navgroup"><div class="navlabel">Club &amp; rules</div><div class="navitem" data-screen="medical"><span class="glyph">＋</span><span class="navtext">Medical</span></div><div class="navitem" data-screen="discipline"><span class="glyph">⚑</span><span class="navtext">Discipline</span></div><div class="navitem" data-screen="booking"><span class="glyph">≋</span><span class="navtext">Booking Rules</span></div><div class="navitem" data-screen="history"><span class="glyph">◴</span><span class="navtext">Club history</span></div><div class="navitem" data-screen="newclub"><span class="glyph">＋</span><span class="navtext">New club</span></div><div class="navitem" data-screen="regs"><span class="glyph">ⓘ</span><span class="navtext">Regulations</span></div><div class="navitem" data-screen="settings"><span class="glyph">⚙</span><span class="navtext">Settings</span></div><div class="navitem" data-screen="coverage"><span class="glyph">▤</span><span class="navtext">Workbook coverage</span></div></div></nav></aside>
+<main class="main" id="main"></main></div></div>
+<div class="modalshade" id="modalshade" role="dialog" aria-modal="true"><div class="modal"><h2 id="modal-title">Action</h2><p id="modal-copy"></p><div id="modal-fields"></div><div class="modalfooter"><button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="confirm-modal">Continue</button></div></div></div><div class="toast" id="toast"></div>
+<script>
+// Career Manager front end: blank-slate design, no sample data.
+// Every value comes from window.careerApi when it exists. Without it, every screen shows its empty state.
+const api = new Proxy({}, { get: (_, k) => (window.careerApi || {})[k] });
+const NA = 'Not available';
+
+const SCREEN_NAMES = {academy:'Academy',careers:'Your careers',newcareer:'New career',dashboard:'Dashboard',squad:'Squad',playerdb:'Player database',registration:'Registration',reghub:'Registration hub',matchentry:'Match entry',results:'Results',calendar:'Calendar',fixtures:'Fixtures',lineup:'Line-up',form:'Form and stats',stats:'Stats',dynamics:'Squad dynamics',favxi:'Favourite XI',pitch:'Pitch',medical:'Medical',discipline:'Discipline',booking:'Booking Rules',history:'Club history',newclub:'New club',regs:'Regulations',settings:'Settings',coverage:'Workbook coverage'};
+
+const FORMATIONS = ['4-4-2','4-3-3','4-2-3-1','4-4-1-1','4-1-4-1','4-3-1-2','4-2-2-2','3-4-2-1','3-4-3','3-5-2','3-5-1-1','3-4-1-2','5-3-2','5-4-1'];
+
+const WORKBOOK_SHEETS = [
+ ['Dashboard','visible','Dashboard'],['Squad','visible','Squad'],['Registration','visible','Registration'],['Reg_Blocks','visible','Registration hub (hidden width in workbook)'],['Squad_Dynamics','visible','Squad dynamics'],['Match_Entry','visible','Match entry'],['Results','visible','Results'],['Calendar','visible','Calendar'],['Fixtures','visible','Fixtures'],['Form','visible','Form and stats'],['Stats','visible','Stats'],['Favourite_11','visible','Favourite XI'],['Line_Up','visible','Line-up'],['Pitch','visible','Pitch'],['Medical','visible','Medical'],['Discipline','visible','Discipline'],['Booking_Rules','visible','Booking Rules'],['Engine','hidden','Hidden logic, no screen'],['Regulations','visible','Regulations'],['Settings','visible','Settings']
+];
+
+// Column sets for each table. Names only; no sample rows.
+const COLUMNS = {
+ squad:['Player','Age','Positions (1 to 4)','Preferred foot','Weak foot','Minutes','Last five'],
+ playerdb:['Player','Club','League','Nationality','Positions'],
+ registration:['Player','Position','League','Domestic cup 1','Domestic cup 2','European'],
+ reghub:['Competition','Slot','Legal state','Registered','List maximum','Checks'],
+ matchentry:['Player','Minutes','Goals','Assists','Card'],
+ results:['Matchday','Date','Opponent','Competition','Score','Result'],
+ fixtures:['Matchday','Date','Opponent','Competition','Venue','Status'],
+ lineup:['Slot','Role','Player','Selection rating','Position fit','Minutes','Status'],
+ medical:['Player','Injury','Reported','Expected return','Status'],
+ discipline:['Player','Yellow cards','Red cards','Next ban','Competition'],
+ booking:['Competition','Yellow limit','Rule','Enabled'],
+ history:['Season','Club','Record','Final position'],
+ regs:['Area','Rule','Source'],
+ coverage:['Workbook sheet','Visibility','App screen'],
+ stats:['Player','Apps','Minutes','Goals','Assists','Yellow','Red'],
+ favxi:['Position','Player','Registration'],
+ dashboardForm:['Player','Position','Last five']
+};
+
+const EMPTY = {
+ squad:'No players in this squad yet. Add players, or create a career to start a squad.',
+ playerdb:'The player database is not loaded.',
+ registration:'No players are registered yet.',
+ reghub:'No competitions are set up yet.',
+ matchentry:'No match is selected. Choose a fixture to enter a result.',
+ results:'No results yet. Finished matches will appear here.',
+ fixtures:'No fixtures yet. Add a fixture to start the season.',
+ lineup:'No starting XI yet. Choose a formation and add players.',
+ medical:'No injuries recorded.',
+ discipline:'No bookings recorded.',
+ booking:'No booking rules set for this career.',
+ history:'No archived seasons yet.',
+ regs:'Regulations have not been loaded.',
+ stats:'No season totals yet.',
+ favxi:'No favourite XI selected for this competition.',
+ dashboardForm:'No form data yet.'
+};
+
+const ACTIONS = {
+ careers:['New career','go-newcareer'],
+ squad:['Add player','add-player'],
+ playerdb:['Import player data','import-data'],
+ registration:['Set up competitions','go-reghub'],
+ reghub:['Edit registration','go-registration'],
+ matchentry:['Enter match','save-match'],
+ results:['Open match entry','go-matchentry'],
+ calendar:['Add fixture','add-fixture'],
+ fixtures:['Add fixture','add-fixture'],
+ lineup:['Reset to automatic XI','reset-lineup'],
+ form:['Adjust weights','weights'],
+ stats:['Export CSV','export'],
+ dynamics:['Refresh','refresh'],
+ favxi:['Choose players','choose-player'],
+ pitch:['Open Line-up','go-lineup'],
+ medical:['Add injury','add-injury'],
+ discipline:['Enter match records','go-matchentry'],
+ booking:['Save rules','save-rules'],
+ history:['Start new club','go-newclub'],
+ newclub:['Archive current career','archive-career'],
+ regs:['Open registration hub','go-reghub'],
+ coverage:[null,null],
+ settings:['Save settings','save-settings']
+};
+
+// ---------- helpers ----------
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const head = (title, sub, actions='') => `<div class="heading"><div><div class="kicker">Career Manager</div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div class="actions">${actions}</div></div>`;
+const btn = (label, action, cls='') => action ? `<button class="btn ${cls}" data-action="${action}">${esc(label)}</button>` : '';
+const card = (inner, cls='pad') => `<article class="card ${cls}">${inner}</article>`;
+const emptyBlock = (message, label, action, cls='') => `<div class="empty">${esc(message)}${label ? `<div style="margin-top:12px">${btn(label, action, cls)}</div>` : ''}</div>`;
+const table = (cols, rows) => {
+  const body = rows && rows.length
+    ? rows.map(r => `<tr>${cols.map((c,i) => `<td>${esc(r[i] ?? NA)}</td>`).join('')}</tr>`).join('')
+    : `<tr><td colspan="${cols.length}" class="empty">No rows yet.</td></tr>`;
+  return `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+};
+const metric = (label, value='Not available', note='') => `<article class="card metric"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="note">${esc(note)}</div></article>`;
+const pill = (text, cls='') => `<span class="pill ${cls}">${esc(text)}</span>`;
+
+async function data(name, ...args) {
+  // Returns an array, or null when the back end is not connected. Never returns sample data.
+  try {
+    if (typeof api[name] === 'function') { const r = await api[name](...args); return Array.isArray(r) ? r : (r ?? null); }
+  } catch (e) { showToast('Could not load ' + name); }
+  return null;
+}
+
+// ---------- screens ----------
+const screens = {};
+
+let careerList = null;   // null = not loaded yet; [] = no careers; array = careers
+let activeCareerId = null, squadList = null, academyList = null, addToAcademy = false, searchResults = [], pickedPlayer = null, lastQuery = '';
+const POSITIONS = ['GK','CB','LB','RB','LWB','RWB','CDM','CM','CAM','LM','RM','LW','RW','ST','CF'];
+let activeCareerName = null;
+screens.careers = () => {
+  if (careerList === null) return head('Your careers', 'Loading your careers.', '') + card(emptyBlock('Loading your careers.'));
+  if (careerList.length === 0) return head('Your careers', 'Pick a career to continue, or start a new one. Everything saves automatically.',
+      btn('Import career','import-career') + btn('New career','go-newcareer','primary'))
+    + card(emptyBlock('You have no careers yet. Start your first career to see it here.', 'Start your first career', 'go-newcareer', 'primary'), 'pad');
+  const cards = careerList.map(c => `<article class="card library-career"><div class="library-banner"><span class="library-crest">${esc((c.club_name||'?')[0])}</span></div><div class="library-body"><div class="library-title"><b>${esc(c.name)}</b></div><div class="library-stats"><div><span>Club</span><b>${esc(c.club_name||'')}</b></div><div><span>Season</span><b>${esc(c.season)}</b></div></div><div class="library-actions"><button class="btn primary small" data-action="open-career" data-career-id="${esc(c.id)}" data-name="${esc(c.name)}">Continue</button><button class="btn small destructive" data-action="delete-career" data-career-id="${esc(c.id)}" data-name="${esc(c.name)}">Delete</button></div></div></article>`).join('');
+  return head('Your careers', 'Pick a career to continue, or start a new one. Everything saves automatically.',
+      btn('New career','go-newcareer','primary'))
+    + `<div class="career-library-grid">${cards}</div>`;
+};
+
+async function loadSquad() {
+  squadList = await data('listSquad', activeCareerId, false) || [];
+  academyList = await data('listSquad', activeCareerId, true) || [];
+  if (current === 'squad' || current === 'academy') render(current);
+}
+
+async function loadCareers() {
+  careerList = await data('listCareers') || [];
+  if (current === 'careers') render('careers');
+}
+
+async function checkSession() {
+  const s = await data('session');
+  if (!s) openSignIn(); else loadCareers();
+}
+
+function openSignIn() {
+  openModal('sign-in', 'Sign in', 'Sign in to save your careers. New email addresses create an account.',
+    '<div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email"></div><div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password"></div>');
+}
+window.addEventListener('careerapi-ready', checkSession);
+screens.newcareer = () => {
+  const s = wizardState;
+  const steps = ['Choose a team','Career setup','Choose the squad'];
+  const stepNav = `<div class="launch-stepnav">${steps.map((t,i) => `<button class="launch-step ${s.step===i+1?'active':''}" data-cm-step="${i+1}">${i+1} &nbsp;${t}</button>`).join('')}</div>`;
+  let body = '';
+  if (s.step === 1) {
+    body = `<div class="launch-picker-head"><div><h2>Choose a team</h2><p>Only clubs from the player database can be chosen.</p></div><input class="launch-search" data-cm-search placeholder="Search clubs" aria-label="Search clubs"></div>`
+      + (s.clubs && s.clubs.length
+         ? `<div class="launch-club-grid">${s.clubs.map(c => `<button class="launch-club ${s.club && s.club.club_id===c.club_id?'selected':''}" data-cm-club="${esc(c.club_id)}"><span class="launch-club-mark">${esc((c.club_name||'?')[0])}</span><span class="launch-club-copy"><b>${esc(c.club_name)}</b><small>${esc(c.league||'')}</small></span></button>`).join('')}</div>`
+         : emptyBlock('The player database is not loaded, so no clubs can be shown yet.', '', ''));
+  } else if (s.step === 2) {
+    body = `<div class="grid2"><div>${card(`<h2 class="subhead">Career details</h2><div class="field"><label for="cm-name">Career name</label><input id="cm-name" type="text" data-cm-name value="${esc(s.name)}"></div><div class="field" style="margin-top:9px"><label for="cm-manager">Manager name</label><input id="cm-manager" type="text" data-cm-manager value="${esc(s.manager)}" placeholder="Enter manager name"></div><p class="hint" style="margin-top:9px">Club: <b>${esc(s.club ? s.club.club_name : 'None chosen')}</b></p>`)}</div>`
+      + `<div>${card(`<h2 class="subhead">Starting season</h2><div class="launch-choice-row">${['2026-27','2027-28','2028-29','2029-30'].map(x => `<button class="launch-choice ${s.season===x?'selected':''}" data-cm-season="${x}">${x}</button>`).join('')}</div>`)}</div></div>`;
+  } else {
+    body = `<div class="panelhead"><h2>${esc(s.club ? s.club.club_name : 'Squad')}</h2><span class="hint">Players are added when the database is loaded.</span></div>`
+      + table(COLUMNS.squad, []);
+  }
+  const canNext = (s.step === 1 && s.club) || (s.step === 2 && s.name.trim()) || s.step === 3;
+  const nextLabel = s.step === 3 ? 'Create career' : 'Continue';
+  return head('New career', 'Three steps. You can change the squad later.', btn('Cancel','cancel-newcareer'))
+    + stepNav
+    + card(`<div class="panelhead"><h2>Step ${s.step} of 3 · ${steps[s.step-1]}</h2></div>${body}
+      <div class="launch-footer"><button class="btn small" data-cm-action="back" ${s.step===1?'disabled':''}>Back</button><span class="flex"></span><button class="btn primary" data-cm-action="next" ${canNext?'':'disabled'}>${nextLabel}</button></div>`, 'launch-wizard-card');
+};
+
+screens.dashboard = () => head('Dashboard', 'Season overview for the active career', btn('Enter match','go-matchentry','primary'))
+  + `<div class="metrics">${metric('Record')}${metric('Points')}${metric('Goals for : against')}${metric('Unavailable','Not available','Injured or suspended')}${metric('Position')}</div>`
+  + `<div class="grid2">${card(`<div class="panelhead"><h2>Needs attention</h2></div>${emptyBlock('Nothing needs attention yet.')}`)}${card(`<div class="panelhead"><h2>Players in form</h2><button class="link" data-go="form">Form and stats</button></div>${table(COLUMNS.dashboardForm, [])}`)}</div>`
+  + `<div class="grid2" style="margin-top:12px">${card(`<div class="panelhead"><h2>Recent results</h2><button class="link" data-go="results">All results</button></div>${table(COLUMNS.results, [])}`)}${card(`<div class="panelhead"><h2>Squad availability</h2><button class="link" data-go="squad">Open squad</button></div>${table(COLUMNS.squad.slice(0,4), [])}`)}</div>`;
+
+screens.squad = () => {
+  if (!activeCareerId) return head('Squad','Open a career to see its squad.', '') + card(emptyBlock('No career is open. Choose Continue on a career in Your careers.', 'Your careers', 'go-careers'));
+  const addBtn = btn('Add player','add-player','primary');
+  if (squadList === null) return head('Squad','Loading the squad.', addBtn) + card(emptyBlock('Loading the squad.'));
+  const cols = ['Player','Age','Positions (1 to 4)','Preferred foot','Weak foot','Minutes','Last five','Loaned out',''];
+  const rows = squadList.map(r => `<tr><td>${esc(r.name)}</td><td>${NA}</td><td>${esc((r.positions||[]).join(' · ') || NA)}</td><td>${esc(r.preferred_foot || NA)}</td><td>${esc(r.weak_foot ?? NA)}</td><td>${NA}</td><td>${NA}</td><td><input type="checkbox" data-squad-flag="loaned" data-row-id="${esc(r.id)}" ${r.loaned_out ? 'checked' : ''} aria-label="Loaned out: ${esc(r.name)}"></td><td><button class="btn small" data-action="demote" data-row-id="${esc(r.id)}">Move to Academy</button></td></tr>`).join('');
+  const body = squadList.length
+    ? `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+    : emptyBlock('No first-team players yet. Add players from the database, or promote players from the Academy.', 'Add player', 'add-player');
+  return head('Squad','The first team. Tick Loaned out when a player is away.', addBtn)
+    + card(`<div class="filters"><input data-filter-table placeholder="Filter squad" aria-label="Filter squad"></div>${body}`);
+};
+
+// Academy: players registered for the academy, not yet in the first team.
+screens.academy = () => {
+  if (!activeCareerId) return head('Academy','Open a career to see its academy.', '') + card(emptyBlock('No career is open. Choose Continue on a career in Your careers.', 'Your careers', 'go-careers'));
+  const actions = btn('Add from database','add-academy') + btn('Create new player','create-player','primary');
+  if (academyList === null) return head('Academy','Loading the academy.', actions) + card(emptyBlock('Loading the academy.'));
+  const cols = ['Player','Positions (1 to 4)','Preferred foot','Weak foot',''];
+  const rows = academyList.map(r => `<tr><td>${esc(r.name)}</td><td>${esc((r.positions||[]).join(' · ') || NA)}</td><td>${esc(r.preferred_foot || NA)}</td><td>${esc(r.weak_foot ?? NA)}</td><td><button class="btn small primary" data-action="promote" data-row-id="${esc(r.id)}">Promote to first team</button></td></tr>`).join('');
+  const body = academyList.length
+    ? `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+    : emptyBlock('No academy players yet. Create a new player, or add one from the database.', 'Create new player', 'create-player', 'primary');
+  return head('Academy','Players in your academy. Promote a player when they are ready for the first team.', actions)
+    + card(`<div class="filters"><input data-filter-table placeholder="Filter academy" aria-label="Filter academy"></div>${body}`);
+};
+
+screens.playerdb = () => head('Player database', 'Search the player database and add players to the open career.', btn('Create new player','create-player'))
+  + card(`<div class="filters"><input data-player-search placeholder="Search player name" aria-label="Search players"></div>
+    <div class="tablewrap"><table><thead><tr><th>Player</th><th>Club</th><th>Positions</th><th></th></tr></thead><tbody id="pdb-body">${pdbRows()}</tbody></table></div>
+    <p class="footnote">Players who are not in the database can be added with Create new player.</p>`);
+
+function pdbRows() {
+  if (lastQuery.length < 2) return `<tr><td colspan="4" class="empty">Type at least two letters to search.</td></tr>`;
+  if (!searchResults.length) return `<tr><td colspan="4" class="empty">No players match. Use Create new player for players who are not in the database.</td></tr>`;
+  return searchResults.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.club_name || NA)}</td><td>${esc((p.positions||[]).join(' · '))}</td><td><button class="btn small" data-add-id="${esc(p.player_id)}">Add to squad</button></td></tr>`).join('');
+}
+
+screens.registration = () => head('Registration', 'Choose who is registered for each competition.', btn('Registration hub','go-reghub'))
+  + card(`${table(COLUMNS.registration, [])}`);
+
+screens.reghub = () => head('Registration hub', 'Legal status, list limits and competition checks.', btn('Edit registration','go-registration','primary'))
+  + card(table(COLUMNS.reghub, []));
+
+screens.matchentry = () => head('Match entry', 'Enter the score and player contributions.', btn('Save match','save-match','primary'))
+  + card(emptyBlock(EMPTY.matchentry, 'Go to fixtures', 'go-fixtures'))
+  + card(`<h2 class="subhead">Player match lines</h2>${table(COLUMNS.matchentry, [])}`, 'pad');
+
+screens.results = () => head('Results', 'Completed fixtures from this career.', '')
+  + card(`<div class="filters"><input data-filter-table placeholder="Filter opponent" aria-label="Filter results"></div>${table(COLUMNS.results, [])}`);
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let calMonth = new Date().getMonth(), calYear = new Date().getFullYear();
+screens.calendar = () => {
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const days = new Date(calYear, calMonth + 1, 0).getDate();
+  const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="calhead">${d}</div>`).join('');
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += `<div class="calday muted"></div>`;
+  for (let d = 1; d <= days; d++) cells += `<button class="calday" data-action="calendar-day" data-date="${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}"><span class="calnum">${d}</span></button>`;
+  return head('Calendar', 'Season schedule. Select a date to add a fixture.', `<button class="btn" data-action="prev-month">Previous</button><b id="month-name">${MONTHS[calMonth]} ${calYear}</b><button class="btn" data-action="next-month">Next</button>`)
+    + card(`<div class="calendar">${names}${cells}</div><p class="footnote">Green marks finished results, blue the next match, orange incomplete fixtures. No fixtures yet.</p>`);
+};
+
+screens.fixtures = () => head('Fixtures', 'Upcoming matches for the active season.', btn('Add fixture','add-fixture','primary'))
+  + card(`<div class="filters"><select aria-label="Competition"><option>All competitions</option></select></div>${table(COLUMNS.fixtures, [])}`);
+
+screens.lineup = () => {
+  const opts = FORMATIONS.map(f => `<option value="${f}">${f}</option>`).join('');
+  return head('Line-up', 'Choose the starting XI and bench before kickoff.', btn('Reset to automatic XI','reset-lineup'))
+    + `<div class="lineup-tools card"><div class="field-inline"><label for="lineup-formation">Formation</label><select id="lineup-formation">${opts}</select></div><div class="field-inline"><label for="lineup-match">Match type</label><select id="lineup-match"><option>Auto (competition)</option><option>League</option><option>Cup</option><option>European</option></select></div><div class="field-inline"><label for="lineup-opts">Options</label><select id="lineup-opts"><option>Registered only</option><option>All available</option></select></div></div>`
+    + `<div class="lineup-layout"><section class="card pitch-card"><div class="panelhead"><h2>Starting XI</h2><span class="hint">Selection rating is the workbook value</span></div>${table(COLUMNS.lineup, [])}</section>`
+    + `<section class="card pitch-card"><div class="panelhead"><h2>Pitch</h2></div>${pitchMarkup()}<p class="footnote">Add players to see them on the pitch.</p></section></div>`;
+};
+
+function pitchMarkup() {
+  const slots = [[50,92],[13,76],[36,76],[64,76],[87,76],[30,50],[50,48],[70,50],[25,22],[50,16],[75,22]];
+  return `<div class="pitch" aria-label="Empty pitch">${slots.map(([x,y]) => `<div class="pitch-slot" style="left:${x}%;top:${y}%"></div>`).join('')}</div>`;
+}
+
+screens.pitch = () => head('Pitch', 'The selected XI on the pitch.', btn('Open Line-up','go-lineup'))
+  + card(pitchMarkup());
+
+screens.favxi = () => head('Favourite XI', 'Choose a preferred XI for a competition. Selection follows form and registration rules only.', '')
+  + card(`<div class="filters"><select aria-label="Competition"><option>Choose a competition</option></select></div>${table(COLUMNS.favxi, [])}`);
+
+screens.form = () => head('Form and stats', 'Recent performance from match results. Ratings are not used for form.', btn('Adjust weights','weights'))
+  + `<div class="metrics">${metric('Season goals')}${metric('Season assists')}${metric('Form index')}${metric('Contribution weights','Not available','Set in Settings')}</div>`
+  + card(`<div class="panelhead"><h2>Squad form</h2></div>${emptyBlock(EMPTY.dashboardForm)}`);
+
+screens.stats = () => head('Stats', 'Season totals by player.', btn('Export CSV','export'))
+  + card(`<div class="filters"><input data-filter-table placeholder="Filter player" aria-label="Filter stats"></div>${table(COLUMNS.stats, [])}`);
+
+screens.dynamics = () => head('Squad dynamics', 'Workload and team state.', '')
+  + `<div class="grid3">${card(`<div class="panelhead"><h2>Fatigue</h2></div><div class="value">Not available</div>`)}${card(`<div class="panelhead"><h2>Morale</h2></div><div class="value">Not available</div>`)}${card(`<div class="panelhead"><h2>Minutes balance</h2></div><div class="value">Not available</div>`)}</div>`;
+
+screens.medical = () => head('Medical', 'Current injuries and expected return dates.', btn('Add injury','add-injury','primary'))
+  + card(table(COLUMNS.medical, []));
+
+screens.discipline = () => head('Discipline', 'Bookings, dismissals and upcoming bans.', '')
+  + card(table(COLUMNS.discipline, []));
+
+screens.booking = () => head('Booking Rules', 'Set yellow-card thresholds by competition.', btn('Save rules','save-rules','primary'))
+  + card(table(COLUMNS.booking, []) + `<p class="footnote">Thresholds are read from the workbook's Booking_Rules sheet once the rules are loaded.</p>`);
+
+screens.history = () => head('Club history', 'Archived seasons stay separate from your active career.', btn('Start new club','go-newclub','primary'))
+  + card(table(COLUMNS.history, []));
+
+screens.newclub = () => head('New club', 'Start a new linked career without losing this club\u2019s archive.', '')
+  + `<div class="grid2">${card(`<h2 class="subhead">Current career</h2><p class="hint">Archiving keeps this career in Club history. It does not erase match or player records.</p><div style="margin-top:12px">${btn('Archive current career','archive-career','destructive')}</div>`)}${card(`<h2 class="subhead">Create linked career</h2><div class="field"><label for="nc-name">New club name</label><input id="nc-name" type="text" placeholder="Enter club name"></div><div style="margin-top:12px">${btn('Create career','create-career','primary')}</div>`)}</div>`;
+
+screens.regs = () => head('Regulations', 'Reference rules used by registration and line-up checks.', '')
+  + card(table(COLUMNS.regs, []));
+
+screens.coverage = () => head('Workbook coverage', 'Each workbook sheet and the app screen that uses it.', '')
+  + card(table(COLUMNS.coverage, WORKBOOK_SHEETS.map(([n,v,s]) => [n,v,s])));
+
+// Settings: the controls are real and work immediately. Saved through the back end when it is connected.
+const settings = { theme:'auto', accent:'#007aff', contrast:false, transparency:false, motion:false, season:'2027-28' };
+const ACCENTS = [['System blue','#007aff'],['Forest green','#27845d'],['Purple','#9a62c7'],['Terracotta','#d26e45'],['Gold','#b48613']];
+screens.settings = () => head('Settings', 'Preferences for appearance, selection, rules and career data.', btn('Save settings','save-settings','primary'))
+  + `<div class="grid2">${card(`<h2 class="subhead">Appearance</h2>
+      <div class="settingrow"><span class="settingname">Interface appearance</span><div class="seg" role="group" aria-label="Interface appearance">${['auto','light','dark'].map(t => `<button class="${settings.theme===t?'sel':''}" data-theme-choice="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
+      <div class="settingrow"><span class="settingname">Accent colour</span><div class="swatches">${ACCENTS.map(([n,c]) => `<button class="swatch ${settings.accent===c?'on':''}" style="background:${c}" data-accent="${c}" aria-label="${n}"></button>`).join('')}</div></div>
+      <div class="settingrow"><span><span class="settingname">Increased contrast</span></span><span class="switch ${settings.contrast?'on':''}" role="switch" aria-checked="${settings.contrast}" tabindex="0" data-toggle="contrast"></span></div>
+      <div class="settingrow"><span><span class="settingname">Reduced transparency</span></span><span class="switch ${settings.transparency?'on':''}" role="switch" aria-checked="${settings.transparency}" tabindex="0" data-toggle="transparency"></span></div>
+      <div class="settingrow"><span><span class="settingname">Reduced motion</span></span><span class="switch ${settings.motion?'on':''}" role="switch" aria-checked="${settings.motion}" tabindex="0" data-toggle="motion"></span></div>`)}`
+  + `${card(`<h2 class="subhead">Career and selection</h2>
+      <div class="settingrow"><span>Active club</span><b>${esc(activeClubName())}</b></div>
+      <div class="settingrow"><span>Selection basis</span><b>Form and eligibility</b></div>
+      <div class="settingrow"><span>Ratings used for selection</span><b>Selection rating only</b></div>
+      <h2 class="subhead" style="margin-top:14px">Data and backups</h2>
+      <div class="settingrow"><span>Last successful backup</span><span>${NA}</span></div>
+      <div class="actions" style="margin-top:10px">${btn('Create backup','backup')}${btn('Restore backup','restore-backup')}</div>`)}</div>`;
+
+function activeClubName() { return (api.activeClubName && api.activeClubName()) || 'None'; }
+
+// ---------- state ----------
+let current = 'careers';
+let wizardState = { step:1, club:null, clubs:null, name:'', manager:'', season:'2027-28' };
+let modalAction = '';
+
+function setActiveNav(id) {
+  document.querySelectorAll('.navitem').forEach(n => {
+    const on = n.dataset.screen === id;
+    n.classList.toggle('active', on);
+    n.setAttribute('aria-current', on ? 'page' : 'false');
+  });
+}
+
+function render(id) {
+  if (!screens[id]) return;
+  current = id;
+  setActiveNav(id);
+  document.getElementById('toolbar-title').textContent = SCREEN_NAMES[id] || id;
+  document.getElementById('main').innerHTML = screens[id]();
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('sidebar-scrim').classList.remove('visible');
+  if (id === 'newcareer' && wizardState.clubs === null) loadClubs();
+  if ((id === 'squad' || id === 'academy') && activeCareerId && (squadList === null || academyList === null)) loadSquad();
+  if (id === 'settings') applySettings();
+}
+
+async function loadClubs() {
+  const clubs = await data('listClubs');
+  wizardState.clubs = clubs || [];
+  if (current === 'newcareer') render('newcareer');
+}
+
+// ---------- dialogs and toast ----------
+function openModal(action, title, copy, fields = '') {
+  modalAction = action;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-copy').textContent = copy;
+  document.getElementById('modal-fields').innerHTML = fields;
+  document.getElementById('modalshade').classList.add('open');
+}
+function closeModal() { document.getElementById('modalshade').classList.remove('open'); }
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// Delete flow: centred confirm dialog with Cancel and Delete only. No typed text.
+function openDeleteCareer(name, id) {
+  openModal('delete-career:' + id, 'Delete ' + name + '?', 'The career moves to Recently deleted and can be restored for 30 days.', '');
+  const footer = document.querySelector('#modalshade .modalfooter');
+  footer.innerHTML = '<button class="btn" data-action="close-modal">Cancel</button><button class="btn destructive" data-action="confirm-modal">Delete</button>';
+  setTimeout(() => { const c = footer.querySelector('button'); if (c) c.focus(); }, 0);
+}
+
+function applySettings() {
+  const root = document.documentElement;
+  if (settings.theme === 'auto') root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  else root.dataset.theme = settings.theme;
+  root.style.setProperty('--accent', settings.accent);
+  root.dataset.contrast = settings.contrast ? 'more' : 'standard';
+  root.dataset.glass = settings.transparency ? 'soft' : 'regular';
+  root.classList.toggle('reduce-motion', settings.motion);
+}
+
+async function saveSettings() {
+  if (typeof api.saveSettings === 'function') { try { await api.saveSettings(settings); showToast('Settings saved'); } catch (e) { showToast('Settings could not be saved. Nothing was changed.'); } }
+  else showToast('Settings are applied. Saving needs the back end.');
+}
+
+// ---------- players ----------
+function requireCareer() {
+  if (activeCareerId) return true;
+  showToast('Open a career first'); return false;
+}
+
+function openAddPlayer(toAcademy) {
+  if (!requireCareer()) return;
+  addToAcademy = !!toAcademy;
+  pickedPlayer = null; searchResults = []; lastQuery = '';
+  openModal('add-player', toAcademy ? 'Add to Academy' : 'Add player', toAcademy ? 'Search the player database, choose a player, then Add to Academy.' : 'Search the player database, choose a player, then Add.',
+    '<div class="field"><label for="ap-search">Search player</label><input id="ap-search" type="search" data-player-search placeholder="Type a name"></div><div id="ap-results" class="launch-club-grid" style="margin-top:10px"></div>');
+  renderSearchResults(true);
+}
+
+function openCreatePlayer() {
+  if (!requireCareer()) return;
+  openModal('create-player', 'Create a new player',
+    'New players are added to your Academy and saved to this career only. Promote them later when they are ready.',
+    `<div class="field"><label for="cp-name">Name</label><input id="cp-name" type="text" maxlength="80"></div>
+     <div class="field"><label for="cp-nat">Nationality</label><input id="cp-nat" type="text" maxlength="60"></div>
+     <div class="field"><label for="cp-dob">Date of birth (optional)</label><input id="cp-dob" type="date"></div>
+     <div class="field"><label for="cp-pos">Positions, up to four, separated by commas</label><input id="cp-pos" type="text" placeholder="CM, CAM"></div>
+     <div class="field"><label for="cp-foot">Preferred foot</label><select id="cp-foot"><option>Right</option><option>Left</option><option>Both</option></select></div>
+     <div class="field"><label for="cp-weak">Weak foot (1 to 5)</label><select id="cp-weak">${[1,2,3,4,5].map(n => `<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></div>`);
+}
+
+// Returns the form values, or null after showing why they are not valid.
+function createPlayerForm() {
+  const name = document.getElementById('cp-name').value.trim();
+  if (!name) { showToast('Enter the player name'); return null; }
+  const positions = document.getElementById('cp-pos').value.split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+  if (positions.length < 1 || positions.length > 4) { showToast('Enter one to four positions'); return null; }
+  const bad = positions.filter(x => !POSITIONS.includes(x));
+  if (bad.length) { showToast('Unknown position: ' + bad[0]); return null; }
+  const dob = document.getElementById('cp-dob').value || null;
+  return { name, nationality: document.getElementById('cp-nat').value.trim() || null, dob, positions,
+           preferred_foot: document.getElementById('cp-foot').value, weak_foot: Number(document.getElementById('cp-weak').value) };
+}
+
+async function addFromDb(id) {
+  if (!requireCareer()) return;
+  const p = searchResults.find(x => String(x.player_id) === String(id));
+  if (!p) return;
+  try { await api.addPlayer(activeCareerId, p, false); showToast(p.name + ' added to squad'); }
+  catch (err) { showToast('Could not add the player. Nothing was changed.'); }
+}
+
+function renderSearchResults(inModal) {
+  if (inModal) {
+    const box = document.getElementById('ap-results');
+    if (!box) return;
+    if (lastQuery.length < 2) { box.innerHTML = '<p class="hint">Type at least two letters.</p>'; return; }
+    if (!searchResults.length) { box.innerHTML = '<p class="hint">No players match. Close this and use Create new player.</p>'; return; }
+    box.innerHTML = searchResults.map(p => `<button class="launch-club ${pickedPlayer && pickedPlayer.player_id===p.player_id?'selected':''}" data-pick="${esc(p.player_id)}"><span class="launch-club-mark">${esc(p.name[0])}</span><span class="launch-club-copy"><b>${esc(p.name)}</b><small>${esc((p.positions||[]).join(' · '))}${p.club_name ? ' · ' + esc(p.club_name) : ''}</small></span></button>`).join('');
+  } else {
+    const body = document.getElementById('pdb-body');
+    if (body) body.innerHTML = pdbRows();
+  }
+}
+
+// ---------- events ----------
+document.addEventListener('click', async e => {
+  const nav = e.target.closest('.navitem');
+  if (nav) { render(nav.dataset.screen); return; }
+
+  const go = e.target.closest('[data-go]');
+  if (go && SCREEN_NAMES[go.dataset.go]) { render(go.dataset.go); return; }
+
+  const step = e.target.closest('[data-cm-step]');
+  if (step) { wizardState.step = Number(step.dataset.cmStep); render('newcareer'); return; }
+  const club = e.target.closest('[data-cm-club]');
+  if (club) {
+    wizardState.club = (wizardState.clubs || []).find(c => String(c.club_id) === club.dataset.cmClub) || null;
+    if (wizardState.club && !wizardState.name) wizardState.name = wizardState.club.club_name + ' career';
+    render('newcareer'); return;
+  }
+  const season = e.target.closest('[data-cm-season]');
+  if (season) { wizardState.season = season.dataset.cmSeason; render('newcareer'); return; }
+  const wa = e.target.closest('[data-cm-action]');
+  if (wa) {
+    if (wa.dataset.cmAction === 'back') { wizardState.step = Math.max(1, wizardState.step - 1); render('newcareer'); return; }
+    if (wa.dataset.cmAction === 'next') {
+      if (wizardState.step < 3) { wizardState.step++; render('newcareer'); return; }
+      if (typeof api.createCareer !== 'function') { showToast('Creating a career needs the back end.'); return; }
+      try { await api.createCareer({ club: wizardState.club, name: wizardState.name, manager: wizardState.manager, season: wizardState.season }); showToast('Career created'); await loadCareers(); render('careers'); }
+      catch (err) { showToast('Could not create the career. Nothing was changed.'); }
+      return;
+    }
+  }
+
+  const pick = e.target.closest('[data-pick]');
+  if (pick) { pickedPlayer = searchResults.find(p => String(p.player_id) === pick.dataset.pick) || null; renderSearchResults(true); return; }
+  const addId = e.target.closest('[data-add-id]');
+  if (addId) { await addFromDb(addId.dataset.addId); return; }
+
+  const tc = e.target.closest('[data-theme-choice]');
+  if (tc) { settings.theme = tc.dataset.themeChoice; applySettings(); render('settings'); return; }
+  const sw = e.target.closest('[data-accent]');
+  if (sw) { settings.accent = sw.dataset.accent; applySettings(); render('settings'); return; }
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) { const k = tg.dataset.toggle; settings[k] = !settings[k]; applySettings(); render('settings'); return; }
+
+  const act = e.target.closest('[data-action]');
+  if (!act) return;
+  const a = act.dataset.action;
+
+  if (a === 'sidebar') {
+    const sb = document.getElementById('sidebar');
+    if (matchMedia('(max-width: 950px)').matches) {
+      sb.classList.toggle('mobile-open');
+      document.getElementById('sidebar-scrim').classList.toggle('visible', sb.classList.contains('mobile-open'));
+    } else sb.classList.toggle('hidden');
+    return;
+  }
+  if (a === 'close-sidebar') { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebar-scrim').classList.remove('visible'); return; }
+  if (a === 'close-modal') { closeModal(); return; }
+  if (a === 'save') {
+    if (typeof api.save === 'function') { try { await api.save(); document.getElementById('save-state').textContent = 'Saved ' + new Date().toTimeString().slice(0,5); showToast('Saved'); } catch (err) { showToast('Could not save. Nothing was changed.'); } }
+    else showToast('Nothing to save yet');
+    return;
+  }
+  if (a === 'open-career') {
+    activeCareerName = act.dataset.name || null;
+    activeCareerId = act.dataset.careerId || null;
+    squadList = null; academyList = null;
+    document.querySelector('.toolbar .context').textContent = activeCareerName || '';
+    const sbName = document.querySelector('.careerinfo strong'), sbSub = document.querySelector('.careerinfo small');
+    const career = (careerList || []).find(c => String(c.id) === String(activeCareerId));
+    if (sbName) sbName.textContent = activeCareerName || 'No active career';
+    if (sbSub) sbSub.textContent = career ? (career.club_name || '') + ' · ' + career.season : 'Start or import a career';
+    const mark = document.querySelector('.career-mark');
+    if (mark && career) mark.textContent = (career.club_name || '?')[0];
+    render('dashboard'); return;
+  }
+  if (a === 'add-player') { openAddPlayer(false); return; }
+  if (a === 'add-academy') { openAddPlayer(true); return; }
+  if (a === 'promote' || a === 'demote') {
+    try { await api.setAcademy(act.dataset.rowId, a === 'demote'); await loadSquad(); showToast(a === 'promote' ? 'Promoted to the first team' : 'Moved to the Academy'); }
+    catch (err) { showToast('Could not save. Nothing was changed.'); }
+    return;
+  }
+  if (a === 'create-player') { openCreatePlayer(); return; }
+  if (a === 'add-from-db') { const id = act.dataset.addId; await addFromDb(id); return; }
+  if (a === 'go-newcareer') { wizardState = { step:1, club:null, clubs:null, name:'', manager:'', season:'2027-28' }; render('newcareer'); return; }
+  if (a === 'go-fixtures') { render('fixtures'); return; }
+  if (a && a.startsWith('go-')) {
+    const target = {'go-careers':'careers','go-reghub':'reghub','go-registration':'registration','go-matchentry':'matchentry','go-lineup':'lineup','go-newclub':'newclub'}[a];
+    if (target) render(target); return;
+  }
+  if (a === 'calendar-day') { openModal('add-fixture', 'Add fixture on ' + act.dataset.date, 'Create a fixture for this date.', fixtureFields()); return; }
+  if (a === 'prev-month' || a === 'next-month') {
+    calMonth += a === 'next-month' ? 1 : -1;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    render('calendar'); return;
+  }
+  if (a === 'confirm-modal') {
+    if (modalAction === 'add-player') {
+      if (!pickedPlayer) { showToast('Choose a player first'); return; }
+      try { await api.addPlayer(activeCareerId, pickedPlayer, addToAcademy); closeModal(); showToast(pickedPlayer.name + (addToAcademy ? ' added to the Academy' : ' added to squad')); await loadSquad(); }
+      catch (err) { showToast('Could not add the player. Nothing was changed.'); }
+      return;
+    }
+    if (modalAction === 'create-player') {
+      const v = createPlayerForm();
+      if (!v) return;
+      try { await api.createPlayer(activeCareerId, v); closeModal(); showToast(v.name + ' added to the Academy'); await loadSquad(); }
+      catch (err) { showToast('Could not create the player. Nothing was changed.'); }
+      return;
+    }
+    if (modalAction === 'sign-in') {
+      const email = document.getElementById('si-email').value.trim();
+      const pass = document.getElementById('si-pass').value;
+      try { await api.signIn(email, pass); closeModal(); showToast('Signed in'); loadCareers(); }
+      catch (err) { showToast(err.message || 'Could not sign in'); }
+      return;
+    }
+    if (modalAction.startsWith('delete-career:')) {
+      const id = modalAction.split(':')[1];
+      closeModal();
+      try { if (typeof api.deleteCareer === 'function') await api.deleteCareer(id); showToast('Career moved to Recently deleted'); await loadCareers(); }
+      catch (err) { showToast('Could not delete the career. Nothing was changed.'); }
+      return;
+    }
+    closeModal();
+    showToast('Done');
+    return;
+  }
+  if (a === 'delete-career') { openDeleteCareer(act.dataset.name || 'career', act.dataset.careerId || ''); return; }
+  if (a === 'save-settings') { await saveSettings(); return; }
+
+  const fields = {
+    'add-player':['Add player','Choose a player from the database to add to this squad.','<div class="field"><label for="ap-search">Search player</label><input id="ap-search" type="text" placeholder="Player name"></div>'],
+    'add-injury':['Add injury','Record an injury and its expected return date.','<div class="field"><label for="ij-player">Player</label><select id="ij-player"><option>Choose a player</option></select></div><div class="field"><label for="ij-name">Injury</label><input id="ij-name" type="text" placeholder="Injury"></div>'],
+    'add-fixture':['Add fixture','Add an upcoming match to the season calendar.', fixtureFields()],
+    'weights':['Form contribution weights','Adjust the contribution weights. Ratings are not used.','<div class="field"><label for="w-g">Goals</label><input id="w-g" type="number" step="0.1" placeholder="Set in Settings"></div>'],
+    'restore-backup':['Restore backup','Restoring replaces the current career with the selected backup. A safety backup is made first.',''],
+    'archive-career':['Archive this career?','The career is kept in Club history. It is not deleted.',''],
+    'create-career':['Create linked career?','A separate career record is created. Existing archives stay unchanged.',''],
+    'save-match':['Save match?','Save this result and recalculate season totals.',''],
+    'save-rules':['Save booking rules?','Apply these card thresholds to this career.',''],
+    'reset-lineup':['Reset line-up?','Replace this line-up with the automatic XI for the selected competition.',''],
+    'backup':['Create backup','Create a recovery point for this career.',''],
+    'export':['Export statistics','Save the current statistics as a CSV file.',''],
+    'choose-player':['Choose player','Choose an eligible player for this position.','']
+  };
+  if (fields[a]) { const [t,c,f] = fields[a]; openModal(a, t, c, f); return; }
+  if (a === 'delete-career') return;
+  if (a === 'import-career' || a === 'import-data' || a === 'refresh' || a === 'add-injury') { showToast('This needs the back end'); }
+});
+
+function fixtureFields() {
+  return '<div class="field"><label for="fx-opp">Opponent</label><input id="fx-opp" type="text" placeholder="Club name"></div><div class="field"><label for="fx-date">Date</label><input id="fx-date" type="date"></div>';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebar-scrim').classList.remove('visible'); }
+  const nav = e.target.closest && e.target.closest('.navitem');
+  if (nav && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); render(nav.dataset.screen); }
+});
+
+let searchTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-player-search]')) {
+    clearTimeout(searchTimer);
+    const q = e.target.value.trim();
+    const inModal = e.target.id === 'ap-search';
+    searchTimer = setTimeout(async () => {
+      lastQuery = q;
+      searchResults = q.length >= 2 ? (await data('searchPlayers', q)) || [] : [];
+      renderSearchResults(inModal);
+    }, 250);
+    return;
+  }
+  if (e.target.matches('[data-cm-name]')) wizardState.name = e.target.value;
+  if (e.target.matches('[data-cm-manager]')) wizardState.manager = e.target.value;
+  if (e.target.matches('[data-filter-table]')) {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('#main tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none');
+  }
+});
+
+document.addEventListener('change', async e => {
+  const f = e.target.closest && e.target.closest('[data-squad-flag]');
+  if (!f) return;
+  try {
+    if (f.dataset.squadFlag === 'academy') await api.setAcademy(f.dataset.rowId, f.checked);
+    else await api.setLoaned(f.dataset.rowId, f.checked);
+    showToast('Saved');
+  } catch (err) { f.checked = !f.checked; showToast('Could not save. Nothing was changed.'); }
+});
+
+document.getElementById('modalshade').addEventListener('click', e => { if (e.target.id === 'modalshade') closeModal(); });
+
+// Start
+applySettings();
+render('careers');
+
+</script><script type="module" src="api.js"></script>
+</body></html>
