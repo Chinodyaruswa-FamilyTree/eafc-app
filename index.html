@@ -194,10 +194,18 @@ async function data(name, ...args) {
 const screens = {};
 
 let careerList = null;   // null = not loaded yet; [] = no careers; array = careers
+let connState = 'checking';
+function connMessage() {
+  if (window.careerKeysSet === false) return 'Your Supabase keys are not set yet. Open api.js, replace the two placeholders at the top with your project URL and publishable key, then reload the page.';
+  if (location.protocol === 'file:') return 'Open this page through GitHub Pages or a local server, not by double-clicking the file. Browsers block the database connection from files on your computer.';
+  return 'Could not reach Supabase. If you have not yet set your keys in api.js, do that first. Otherwise check your internet connection and that the project is running (free projects pause when unused), then reload the page.';
+}
+setTimeout(() => { if (!window.careerApi) { connState = 'offline'; if (current === 'careers') render('careers'); } }, 4000);
 let activeCareerId = null, squadList = null, academyList = null, addToAcademy = false, searchResults = [], pickedPlayer = null, lastQuery = '';
 const POSITIONS = ['GK','CB','LB','RB','LWB','RWB','CDM','CM','CAM','LM','RM','LW','RW','ST','CF'];
 let activeCareerName = null;
 screens.careers = () => {
+  if (careerList === null && connState === 'offline') return head('Your careers', 'The back end is not connected.', '') + card(`<div class="empty">${esc(connMessage())}</div>`);
   if (careerList === null) return head('Your careers', 'Loading your careers.', '') + card(emptyBlock('Loading your careers.'));
   if (careerList.length === 0) return head('Your careers', 'Pick a career to continue, or start a new one. Everything saves automatically.',
       btn('Import career','import-career') + btn('New career','go-newcareer','primary'))
@@ -228,7 +236,7 @@ function openSignIn() {
   openModal('sign-in', 'Sign in', 'Sign in to save your careers. New email addresses create an account.',
     '<div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email"></div><div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password"></div>');
 }
-window.addEventListener('careerapi-ready', checkSession);
+window.addEventListener('careerapi-ready', () => { connState = 'online'; checkSession(); });
 screens.newcareer = () => {
   const s = wizardState;
   const steps = ['Choose a team','Career setup','Choose the squad'];
